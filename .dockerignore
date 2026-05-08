@@ -1,0 +1,21 @@
+# VCS and metadata
+.git/
+.dockerignore
+Dockerfile*
+
+# Python and build artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Runtime files
+*.log*
+.env*
+coverage/
+
+# Editor files
+.vscode/
+.idea/

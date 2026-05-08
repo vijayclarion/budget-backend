@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Stack gate: Uses FastAPI for API delivery and PostgreSQL for primary storage.
+- Architecture gate: Enforces a simple layered design (API, service, persistence)
+  with no cross-layer shortcuts.
+- Data gate: Any schema change includes migration and rollback guidance.
+- Operations gate: Logging, normalized errors, and health/readiness endpoints are
+  specified.
+- Quality gate: Validation uses acceptance scenarios, manual checks, and static
+  analysis; unit and integration test suites are excluded unless constitution is
+  amended.
 
 ## Project Structure
 

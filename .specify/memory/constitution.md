@@ -1,50 +1,110 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: N/A (template) -> 1.0.0
+- Modified principles:
+	- Template Principle 1 -> I. FastAPI + PostgreSQL Baseline
+	- Template Principle 2 -> II. Simple Layered Architecture
+	- Template Principle 3 -> III. Schema and Migration Discipline
+	- Template Principle 4 -> IV. Operational Clarity
+	- Template Principle 5 -> V. No Unit or Integration Test Suites
+- Added sections:
+	- Technology Standards
+	- Workflow and Quality Gates
+- Removed sections:
+	- None
+- Templates requiring updates:
+	- ✅ updated .specify/templates/plan-template.md
+	- ✅ updated .specify/templates/spec-template.md
+	- ✅ updated .specify/templates/tasks-template.md
+	- ✅ no command templates found at .specify/templates/commands/*.md
+- Deferred TODOs:
+	- None
+-->
+
+# GameBudgetRepo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. FastAPI + PostgreSQL Baseline
+All backend services MUST be implemented with FastAPI and MUST persist authoritative
+application data in PostgreSQL. Teams MUST NOT introduce alternate backend frameworks
+or primary databases without a constitution amendment.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: A fixed stack reduces operational variation and simplifies onboarding,
+deployment, and long-term maintenance.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Simple Layered Architecture
+The codebase MUST use a small, explicit layered architecture: API layer,
+application/service layer, and persistence layer. Each layer MUST have clear
+responsibilities and stable interfaces. Cross-layer shortcuts and unnecessary
+patterns MUST be avoided.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: Constrained structure improves readability and reduces coupling, making
+the system easier to maintain.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Schema and Migration Discipline
+Every data model change MUST include a forward migration and rollback guidance.
+Schema changes MUST be compatible with existing production data, and destructive
+changes MUST include a documented migration plan before merge.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: Data durability is critical; disciplined migrations prevent outages and
+irreversible data loss.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Operational Clarity
+All endpoints MUST emit structured logs for request lifecycle and error conditions.
+Errors MUST be normalized into consistent API responses. Health and readiness
+endpoints MUST exist for deploy-time verification.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: Clear runtime signals enable fast diagnosis and safer operations.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. No Unit or Integration Test Suites
+This project MUST NOT require or maintain unit test suites or integration test
+suites. Quality validation MUST be performed through specification acceptance
+scenarios, manual verification checklists, API contract review, and static quality
+controls such as linting and type checks.
+
+Rationale: The project prioritizes minimal process overhead and rapid iteration for
+its current scope.
+
+## Technology Standards
+
+- Language runtime MUST target a current stable Python 3 release.
+- API framework MUST be FastAPI.
+- Primary relational database MUST be PostgreSQL.
+- Database change management MUST use versioned migrations.
+- Project dependencies MUST stay minimal and justified by direct feature need.
+
+## Workflow and Quality Gates
+
+- Every feature spec MUST define user scenarios and measurable acceptance criteria.
+- Every plan MUST pass a Constitution Check before implementation begins.
+- Pull requests MUST include:
+	- architecture impact summary,
+	- migration impact summary when data changes are present,
+	- manual validation evidence mapped to acceptance scenarios.
+- CI/CD quality gates MUST include linting, formatting, and type/static checks.
+- Unit and integration test tasks MUST NOT be generated unless this constitution is
+	amended.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the highest-priority project policy for engineering process
+and architecture. In case of conflict, this document takes precedence over routine
+workflow guidance.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendment process:
+- Propose change in a dedicated constitution update.
+- Document rationale, impacted principles, and migration implications.
+- Obtain explicit maintainer approval before merge.
+
+Versioning policy for this constitution follows semantic versioning:
+- MAJOR: backward-incompatible governance or principle removals/redefinitions.
+- MINOR: new principle/section or materially expanded guidance.
+- PATCH: clarifications, wording updates, and non-semantic refinements.
+
+Compliance review expectations:
+- All planning and implementation artifacts MUST explicitly confirm constitution
+	alignment.
+- Reviewers MUST block merges that violate MUST statements in this document.
+
+**Version**: 1.0.0 | **Ratified**: 2026-05-06 | **Last Amended**: 2026-05-06
